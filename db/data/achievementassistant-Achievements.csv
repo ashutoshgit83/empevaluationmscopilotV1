@@ -1,0 +1,7 @@
+ID;Employee_ID;Title;Category;AchievedOn;Text;Status;SubmittedBy
+A1001;E1001;Project Zephyr launch;DELIVERY;2026-06-01;Led the launch of Project Zephyr and coordinated release readiness across engineering QA and support.;SUBMITTED;alice.tan@example.com
+A1002;E1001;Built a self-service CI/CD pipeline;INNOVATION;2026-03-30;Designed and rolled out a self-service CI/CD pipeline on Jenkins and Argo CD that reduced deployment time from 45 minutes to under 6 minutes.;SUBMITTED;alice.tan@example.com
+A1003;E1001;Led the order-service microservices migration;LEADERSHIP;2026-02-18;Led the decomposition of a legacy order monolith into six independently deployable microservices and mentored junior developers during the migration.;SUBMITTED;alice.tan@example.com
+A2001;E1002;Delivered the real-time sales analytics pipeline;DELIVERY;2026-04-15;Built an end-to-end real-time data pipeline using Kafka and Spark Structured Streaming for executive sales dashboards.;SUBMITTED;ben.mehta@example.com
+A3001;E1003;Organised the internal product hackathon;LEADERSHIP;2026-05-10;Organised and led a 120-person internal hackathon covering theme planning logistics judging and sponsorship.;SUBMITTED;carla.nguyen@example.com
+A3002;E1003;Drove the accessibility initiative;COLLABORATION;2026-05-28;Championed a cross-functional accessibility initiative to bring web apps to WCAG 2.1 AA compliance with design QA and legal partners.;SUBMITTED;carla.nguyen@example.com

@@ -1,0 +1,76 @@
+{
+  "name": "achievement-assistant-prod",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-ready SAP BTP CAP + SAPUI5 Achievement Assistant with HANA Vector Engine and SAP AI Core integration pattern",
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "deploy:sqlite": "cds deploy --to sqlite:db.sqlite",
+    "build": "mbt build",
+    "lint": "eslint srv app --ext .js",
+    "test": "node test/smoke-test.js"
+  },
+  "dependencies": {
+    "@sap/cds": "^8",
+    "@sap/xssec": "^4",
+    "@cap-js/hana": "^1",
+    "@sap-cloud-sdk/connectivity": "^3",
+    "@sap-cloud-sdk/http-client": "^3",
+    "express": "^4",
+    "pdf-parse": "^1.1.1",
+    "mammoth": "^1.8.0",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^8",
+    "sqlite3": "^5",
+    "eslint": "^9",
+    "mbt": "^1"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db.sqlite"
+        }
+      },
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "alice": {
+            "roles": [
+              "Employee"
+            ],
+            "attr": {
+              "email": "alice.tan@example.com"
+            }
+          },
+          "diana": {
+            "roles": [
+              "Employee",
+              "ChapterLead"
+            ],
+            "attr": {
+              "email": "diana.chapterlead@example.com"
+            }
+          },
+          "admin": {
+            "roles": [
+              "Admin",
+              "Employee",
+              "ChapterLead"
+            ],
+            "attr": {
+              "email": "admin@example.com"
+            }
+          }
+        }
+      }
+    },
+    "hana": {
+      "deploy-format": "hdbtable"
+    }
+  }
+}

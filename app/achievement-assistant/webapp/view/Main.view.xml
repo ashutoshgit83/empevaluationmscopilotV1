@@ -1,0 +1,7 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core" controllerName="achievementassistant.lead.controller.Main" displayBlock="true">
+<Page showHeader="false" class="leadPage"><VBox class="leadShell">
+  <HBox class="leadTop" justifyContent="SpaceBetween"><Title text="🔎 Achievement Assistant"/><ObjectStatus text="Chapter Lead" state="Information"/></HBox>
+  <HBox class="searchBar" justifyContent="Center"><Input width="36rem" value="{/query}" placeholder="Who has demonstrated strong leadership and mentoring?" submit=".onAsk"/><Select selectedKey="{/employeeId}" items="{/employees}"><core:Item key="{ID}" text="{Name}"/></Select><Button text="Ask" type="Emphasized" press=".onAsk"/></HBox>
+  <VBox class="answerCard"><HBox justifyContent="SpaceBetween"><Title text="🤖 Answer" level="H3"/><ObjectStatus text="{/mode}" state="Information"/></HBox><FormattedText htmlText="{/answerHtml}"/></VBox>
+  <Title text="📚 Sources" level="H3"/><FlexBox items="{/results}" wrap="Wrap" class="sourceGrid"><items><VBox class="sourceCard"><HBox justifyContent="SpaceBetween"><Title text="{employeeName}" level="H4"/><ObjectStatus text="{category}" state="Information"/></HBox><Text text="{department} · {role}"/><Text text="Title: {title}"/><Text text="{text}" maxLines="4"/><ProgressIndicator percentValue="{= Math.round(${similarity} * 100) }" displayValue="{= Math.round(${similarity} * 100) + '% relevant' }"/></VBox></items></FlexBox>
+</VBox></Page></mvc:View>

@@ -1,0 +1,61 @@
+{
+  "_version": "1.49.0",
+  "sap.app": {
+    "id": "achievementassistant.lead",
+    "type": "application",
+    "title": "Achievement Assistant",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "ai": {
+        "uri": "/odata/ai/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.114.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "models": {
+      "ai": {
+        "dataSource": "ai",
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "synchronizationMode": "None"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "achievementassistant.lead.view.Main",
+      "type": "XML",
+      "async": true,
+      "id": "Main"
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "xsappname": "achievement-assistant-prod",
+  "tenant-mode": "dedicated",
+  "description": "Achievement Assistant production authorization",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Employee",
+      "description": "Employee access to own achievements"
+    },
+    {
+      "name": "$XSAPPNAME.ChapterLead",
+      "description": "Chapter Lead RAG search access"
+    },
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Administrative access"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Employee",
+      "description": "Employee role",
+      "scope-references": [
+        "$XSAPPNAME.Employee"
+      ]
+    },
+    {
+      "name": "ChapterLead",
+      "description": "Chapter Lead role",
+      "scope-references": [
+        "$XSAPPNAME.Employee",
+        "$XSAPPNAME.ChapterLead"
+      ]
+    },
+    {
+      "name": "Admin",
+      "description": "Admin role",
+      "scope-references": [
+        "$XSAPPNAME.Employee",
+        "$XSAPPNAME.ChapterLead",
+        "$XSAPPNAME.Admin"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "name": "email",
+      "description": "User email",
+      "valueType": "string"
+    }
+  ],
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://*.cfapps.*.hana.ondemand.com/**",
+      "http://localhost:*/**"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+ID;Name;Email;Department;Role;IsActive
+E1001;Alice Tan;alice.tan@example.com;Platform Engineering;Senior Developer;true
+E1002;Ben Mehta;ben.mehta@example.com;Data & Analytics;Data Engineer;true
+E1003;Carla Nguyen;carla.nguyen@example.com;Customer Experience;Product Lead;true

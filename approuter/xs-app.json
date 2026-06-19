@@ -1,0 +1,33 @@
+{
+  "welcomeFile": "/my-achievements/index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/my-achievements/(.*)$",
+      "localDir": "../app/my-achievements/webapp",
+      "target": "$1",
+      "authenticationType": "xsuaa",
+      "scope": "$XSAPPNAME.Employee"
+    },
+    {
+      "source": "^/achievement-assistant/(.*)$",
+      "localDir": "../app/achievement-assistant/webapp",
+      "target": "$1",
+      "authenticationType": "xsuaa",
+      "scope": "$XSAPPNAME.ChapterLead"
+    },
+    {
+      "source": "^/odata/(.*)$",
+      "target": "/$1",
+      "destination": "srv-api",
+      "authenticationType": "xsuaa",
+      "csrfProtection": true
+    },
+    {
+      "source": "^/health$",
+      "target": "/health",
+      "destination": "srv-api",
+      "authenticationType": "none"
+    }
+  ]
+}

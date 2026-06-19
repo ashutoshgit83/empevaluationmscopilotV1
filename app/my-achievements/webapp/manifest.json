@@ -1,0 +1,62 @@
+{
+  "_version": "1.49.0",
+  "sap.app": {
+    "id": "achievementassistant.myachievements",
+    "type": "application",
+    "title": "My Achievements",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "ingestion": {
+        "uri": "/odata/ingestion/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.114.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {},
+        "sap.ui.unified": {}
+      }
+    },
+    "models": {
+      "ingestion": {
+        "dataSource": "ingestion",
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "synchronizationMode": "None"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "achievementassistant.myachievements.view.Main",
+      "type": "XML",
+      "async": true,
+      "id": "Main"
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    }
+  }
+}
